@@ -1,0 +1,222 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTeamCode(code) {
+      return code is string && code.size() >= 3 && code.size() <= 40 && code.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateString(d) {
+      return d is string && d.size() == 10 && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidOptionalText(v, maxLen) {
+      return v is string && v.size() <= maxLen;
+    }
+
+    function isNonNegNumber(n, maxVal) {
+      return n is number && n >= 0 && n <= maxVal;
+    }
+
+    function isPosNumber(n, maxVal) {
+      return n is number && n > 0 && n <= maxVal;
+    }
+
+    function isValidPeopleCount(p) {
+      return p is int && p >= 1 && p <= 999;
+    }
+
+    function hasValidCommonFields(data, groupCode) {
+      return isValidTeamCode(data.teamCode) &&
+        data.teamCode == groupCode &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        isValidOptionalText(data.createdBy, 120) &&
+        isValidDateString(data.date) &&
+        isValidOptionalText(data.driverName, 120) &&
+        isValidOptionalText(data.loadingPlace, 160) &&
+        isValidOptionalText(data.shopName, 160) &&
+        isValidOptionalText(data.unloadingPlace, 160) &&
+        isNonNegNumber(data.totalAmount, 1000000000) &&
+        isValidPeopleCount(data.numberOfPeople) &&
+        isNonNegNumber(data.perPersonWage, 1000000000) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSqftEntry(data, groupCode) {
+      return hasValidCommonFields(data, groupCode) &&
+        (data.loadingPlace.size() > 0 || data.unloadingPlace.size() > 0) &&
+        isPosNumber(data.sqftLoad, 10000000) &&
+        isNonNegNumber(data.ratePerSqft, 100000);
+    }
+
+    function isValidTonEntry(data, groupCode) {
+      return hasValidCommonFields(data, groupCode) &&
+        isPosNumber(data.weightTons, 1000000) &&
+        isPosNumber(data.ratePerTon, 10000000);
+    }
+
+    function isValidSlabEntry(data, groupCode) {
+      return hasValidCommonFields(data, groupCode) &&
+        isValidOptionalText(data.materialName, 160) &&
+        (data.dimensionUnit == 'ft' || data.dimensionUnit == 'in') &&
+        isPosNumber(data.width, 100000) &&
+        isPosNumber(data.height, 100000) &&
+        data.slabCount is int && data.slabCount >= 1 && data.slabCount <= 9999 &&
+        isPosNumber(data.areaPerSlabSqft, 100000000) &&
+        isPosNumber(data.totalSqft, 1000000000) &&
+        (data.rateMode == 'SQFT' || data.rateMode == 'SLAB') &&
+        isPosNumber(data.manualRate, 100000000);
+    }
+
+    // --- Shared Team Ledger Collections ---
+    match /teams/{groupCode} {
+
+      // 1. Sq.ft-wise entries
+      match /sqftEntries/{entryId} {
+        allow get: if isSignedIn() && isValidTeamCode(groupCode) && isValidId(entryId);
+        allow list: if isSignedIn() && isValidTeamCode(groupCode);
+
+        allow create: if isSignedIn() &&
+          isValidTeamCode(groupCode) &&
+          isValidId(entryId) &&
+          incoming().keys().hasAll([
+            'teamCode', 'userId', 'createdBy', 'date', 'driverName',
+            'sqftLoad', 'loadingPlace', 'shopName', 'unloadingPlace',
+            'ratePerSqft', 'totalAmount', 'numberOfPeople', 'perPersonWage',
+            'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'teamCode', 'userId', 'createdBy', 'date', 'driverName',
+            'sqftLoad', 'loadingPlace', 'shopName', 'unloadingPlace',
+            'ratePerSqft', 'totalAmount', 'numberOfPeople', 'perPersonWage',
+            'createdAt', 'updatedAt'
+          ]) &&
+          incoming().userId == request.auth.uid &&
+          isValidSqftEntry(incoming(), groupCode);
+
+        allow update: if isSignedIn() &&
+          isValidTeamCode(groupCode) &&
+          isValidId(entryId) &&
+          isValidSqftEntry(incoming(), groupCode) &&
+          incoming().teamCode == existing().teamCode &&
+          incoming().userId == existing().userId &&
+          incoming().createdBy == existing().createdBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'date', 'driverName', 'sqftLoad', 'loadingPlace', 'shopName',
+            'unloadingPlace', 'ratePerSqft', 'totalAmount', 'numberOfPeople',
+            'perPersonWage', 'updatedAt'
+          ]);
+
+        allow delete: if isSignedIn() && isValidTeamCode(groupCode) && isValidId(entryId);
+      }
+
+      // 2. Ton-wise entries
+      match /tonEntries/{entryId} {
+        allow get: if isSignedIn() && isValidTeamCode(groupCode) && isValidId(entryId);
+        allow list: if isSignedIn() && isValidTeamCode(groupCode);
+
+        allow create: if isSignedIn() &&
+          isValidTeamCode(groupCode) &&
+          isValidId(entryId) &&
+          incoming().keys().hasAll([
+            'teamCode', 'userId', 'createdBy', 'date', 'driverName',
+            'weightTons', 'ratePerTon', 'loadingPlace', 'shopName', 'unloadingPlace',
+            'totalAmount', 'numberOfPeople', 'perPersonWage', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'teamCode', 'userId', 'createdBy', 'date', 'driverName',
+            'weightTons', 'ratePerTon', 'loadingPlace', 'shopName', 'unloadingPlace',
+            'totalAmount', 'numberOfPeople', 'perPersonWage', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().userId == request.auth.uid &&
+          isValidTonEntry(incoming(), groupCode);
+
+        allow update: if isSignedIn() &&
+          isValidTeamCode(groupCode) &&
+          isValidId(entryId) &&
+          isValidTonEntry(incoming(), groupCode) &&
+          incoming().teamCode == existing().teamCode &&
+          incoming().userId == existing().userId &&
+          incoming().createdBy == existing().createdBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'date', 'driverName', 'weightTons', 'ratePerTon', 'loadingPlace',
+            'shopName', 'unloadingPlace', 'totalAmount', 'numberOfPeople',
+            'perPersonWage', 'updatedAt'
+          ]);
+
+        allow delete: if isSignedIn() && isValidTeamCode(groupCode) && isValidId(entryId);
+      }
+
+      // 3. Slab / Italian entries
+      match /slabEntries/{entryId} {
+        allow get: if isSignedIn() && isValidTeamCode(groupCode) && isValidId(entryId);
+        allow list: if isSignedIn() && isValidTeamCode(groupCode);
+
+        allow create: if isSignedIn() &&
+          isValidTeamCode(groupCode) &&
+          isValidId(entryId) &&
+          incoming().keys().hasAll([
+            'teamCode', 'userId', 'createdBy', 'date', 'driverName',
+            'materialName', 'dimensionUnit', 'width', 'height', 'slabCount',
+            'areaPerSlabSqft', 'totalSqft', 'rateMode', 'manualRate',
+            'loadingPlace', 'shopName', 'unloadingPlace',
+            'totalAmount', 'numberOfPeople', 'perPersonWage',
+            'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'teamCode', 'userId', 'createdBy', 'date', 'driverName',
+            'materialName', 'dimensionUnit', 'width', 'height', 'slabCount',
+            'areaPerSlabSqft', 'totalSqft', 'rateMode', 'manualRate',
+            'loadingPlace', 'shopName', 'unloadingPlace',
+            'totalAmount', 'numberOfPeople', 'perPersonWage',
+            'createdAt', 'updatedAt'
+          ]) &&
+          incoming().userId == request.auth.uid &&
+          isValidSlabEntry(incoming(), groupCode);
+
+        allow update: if isSignedIn() &&
+          isValidTeamCode(groupCode) &&
+          isValidId(entryId) &&
+          isValidSlabEntry(incoming(), groupCode) &&
+          incoming().teamCode == existing().teamCode &&
+          incoming().userId == existing().userId &&
+          incoming().createdBy == existing().createdBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'date', 'driverName', 'materialName', 'dimensionUnit', 'width',
+            'height', 'slabCount', 'areaPerSlabSqft', 'totalSqft', 'rateMode',
+            'manualRate', 'loadingPlace', 'shopName', 'unloadingPlace',
+            'totalAmount', 'numberOfPeople', 'perPersonWage', 'updatedAt'
+          ]);
+
+        allow delete: if isSignedIn() && isValidTeamCode(groupCode) && isValidId(entryId);
+      }
+    }
+  }
+}

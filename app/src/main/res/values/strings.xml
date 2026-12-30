@@ -1,0 +1,171 @@
+<resources>
+    <string name="app_name">LoadWage</string>
+    <string name="subtitle_daily_ledger">Daily Loading &amp; Unloading Sheet</string>
+
+    <!-- Summary -->
+    <string name="summary_total_entries">Entries</string>
+    <string name="summary_total_sqft">Total Sq.ft</string>
+    <string name="summary_total_amount">Total Amount</string>
+    <string name="summary_filtered_label">Showing: %1$s</string>
+
+    <!-- Form -->
+    <string name="form_title">Add New Work</string>
+    <string name="form_expand">Show Form</string>
+    <string name="form_collapse">Hide Form</string>
+    <string name="field_date">Date (YYYY-MM-DD)</string>
+    <string name="field_driver_name">Driver\'s Name</string>
+    <string name="field_driver_hint">e.g. Ramesh Kumar</string>
+    <string name="field_sqft">Sq.ft Load</string>
+    <string name="field_sqft_hint">e.g. 500</string>
+    <string name="field_loading_place">Loading Place</string>
+    <string name="field_loading_hint">Blank if only unloading</string>
+    <string name="field_shop_name">Shop Name for Unload</string>
+    <string name="field_shop_hint">e.g. Sharma Hardware</string>
+    <string name="field_unloading_place">Unloading Place</string>
+    <string name="field_unloading_hint">Blank if only loading</string>
+    <string name="field_num_people">Number of People</string>
+    <string name="action_decrease_people">Decrease number of people</string>
+    <string name="action_increase_people">Increase number of people</string>
+    <string name="action_pick_date">Pick work date</string>
+    <string name="action_clear_form">Clear</string>
+    <string name="action_save_entry">Save Entry</string>
+
+    <!-- Live Calculation -->
+    <string name="calc_preview_title">Live Wage Calculation</string>
+    <string name="calc_rate_label">Rate</string>
+    <string name="calc_rate_both">₹2 / sq.ft • Load + Unload</string>
+    <string name="calc_rate_load_only">₹1 / sq.ft • Loading Only</string>
+    <string name="calc_rate_unload_only">₹1 / sq.ft • Unloading Only</string>
+    <string name="calc_rate_none">Enter Loading or Unloading place</string>
+    <string name="calc_total_label">Total Amount</string>
+    <string name="calc_per_person_label">Per Person Wage</string>
+
+    <!-- Validation -->
+    <string name="error_sqft_required">Enter a valid Sq.ft load greater than 0</string>
+    <string name="error_place_required">Fill Loading Place, Unloading Place, or both</string>
+    <string name="error_people_min">Number of people must be at least 1</string>
+
+    <!-- Filter & Export -->
+    <string name="filter_all">All</string>
+    <string name="filter_month">Month</string>
+    <string name="filter_date">Date</string>
+    <string name="filter_clear">Clear</string>
+    <string name="filter_prev">Previous period</string>
+    <string name="filter_next">Next period</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_share_csv">Share Excel CSV</string>
+    <string name="export_dialog_title">Export Sheet for Excel</string>
+    <string name="export_save_device">Save CSV File</string>
+    <string name="export_save_desc">Save to Downloads or Drive to open in Excel</string>
+    <string name="export_share">Share CSV File</string>
+    <string name="export_share_desc">Send via WhatsApp, Email, or Excel app</string>
+    <string name="export_empty">No entries to export for this filter</string>
+    <string name="export_saved_success">Saved CSV file successfully</string>
+    <string name="export_failed">Could not export CSV file</string>
+
+    <!-- Table Headers -->
+    <string name="col_date">Date</string>
+    <string name="col_driver">Driver Name</string>
+    <string name="col_sqft">Sq.ft</string>
+    <string name="col_loading">Loading Place</string>
+    <string name="col_shop">Shop Name</string>
+    <string name="col_unloading">Unloading Place</string>
+    <string name="col_rate">Rate</string>
+    <string name="col_total">Total (₹)</string>
+    <string name="col_people">People</string>
+    <string name="col_per_person">Per Person (₹)</string>
+    <string name="col_delete">Delete</string>
+    <string name="table_totals_label">TOTAL</string>
+    <string name="table_scroll_hint">Swipe table sideways for all columns</string>
+    <string name="action_delete_entry">Delete entry</string>
+
+    <!-- Empty & Feedback -->
+    <string name="empty_title">No work entries yet</string>
+    <string name="empty_subtitle">Fill the form above and tap Save Entry to start your wage sheet.</string>
+    <string name="empty_filter_title">No entries for this filter</string>
+    <string name="empty_filter_subtitle">Try another date or month, or tap All to see every saved entry.</string>
+    <string name="snackbar_entry_saved">Entry saved to sheet</string>
+    <string name="snackbar_entry_deleted">Entry deleted</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="delete_dialog_title">Delete Entry?</string>
+    <string name="delete_dialog_message">Remove %1$s (%2$s sq.ft, %3$s) from the sheet?</string>
+    <string name="month_picker_title">Select Month</string>
+    <string name="year_prev">Previous year</string>
+    <string name="year_next">Next year</string>
+    <string name="badge_entries_count">%1$d rows</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_sqft_wise">Sq.ft Wise</string>
+    <string name="tab_ton_wise">Ton Wise</string>
+
+    <!-- Ton-Wise Sheet -->
+    <string name="ton_subtitle_ledger">Daily Ton-Wise Loading &amp; Unloading Sheet</string>
+    <string name="ton_summary_total_tons">Total Tons</string>
+    <string name="ton_summary_total_amount">Aggregate Total</string>
+    <string name="ton_form_title">Add Ton-Wise Work</string>
+    <string name="ton_field_weight">Weight in Tons</string>
+    <string name="ton_field_weight_hint">e.g. 1.5 or 2.75</string>
+    <string name="ton_field_rate">Rate per Ton (₹)</string>
+    <string name="ton_field_rate_hint">e.g. 350</string>
+    <string name="ton_field_loading_optional">Loading Place (Optional)</string>
+    <string name="ton_field_shop_optional">Shop Name for Unload (Optional)</string>
+    <string name="ton_field_unloading_optional">Unloading Place (Optional)</string>
+    <string name="ton_calc_title">Live Aggregate Calculation</string>
+    <string name="ton_calc_formula">%1$s tons × %2$s/ton</string>
+    <string name="ton_calc_formula_empty">Enter weight &amp; rate per ton</string>
+    <string name="ton_calc_total_label">Total / Aggregate</string>
+    <string name="ton_error_weight">Enter a valid weight in tons greater than 0</string>
+    <string name="ton_error_rate">Enter a valid rate per ton greater than 0</string>
+    <string name="ton_col_tons">Tons</string>
+    <string name="ton_col_rate_per_ton">Rate/Ton (₹)</string>
+    <string name="ton_action_export_csv">Export Ton CSV</string>
+    <string name="ton_export_dialog_title">Export Ton-Wise Sheet for Excel</string>
+    <string name="ton_share_csv_title">Share Ton-Wise CSV</string>
+    <string name="ton_empty_title">No ton-wise entries yet</string>
+    <string name="ton_empty_subtitle">Enter weight in tons and rate per ton above, then tap Save Entry.</string>
+    <string name="ton_delete_dialog_message">Remove %1$s (%2$s tons, %3$s) from the Ton-Wise sheet?</string>
+    <string name="ton_snackbar_saved">Ton-wise entry saved</string>
+    <string name="ton_snackbar_deleted">Ton-wise entry deleted</string>
+
+    <!-- Slab / Italian Sheet -->
+    <string name="tab_slab_italian">Slab / Italian</string>
+    <string name="slab_subtitle_ledger">Italian Marble, Granite &amp; Slab Sheet</string>
+    <string name="slab_summary_total_slabs">Total Slabs</string>
+    <string name="slab_summary_total_sqft">Total Sq.ft</string>
+    <string name="slab_summary_total_amount">Aggregate Total</string>
+    <string name="slab_form_title">Add Slab / Italian Work</string>
+    <string name="slab_field_material">Material / Slab Name</string>
+    <string name="slab_field_material_hint">e.g. Italian Marble, Granite, Quartz</string>
+    <string name="slab_field_unit">Measurement Unit</string>
+    <string name="slab_unit_inches_hint">Auto-converts: (Width × Height) ÷ 144 = sq.ft</string>
+    <string name="slab_field_width">Width</string>
+    <string name="slab_field_height">Height</string>
+    <string name="slab_field_count">Number of Slabs / Pieces</string>
+    <string name="slab_action_decrease_slabs">Decrease number of slabs</string>
+    <string name="slab_action_increase_slabs">Increase number of slabs</string>
+    <string name="slab_field_rate_mode">Rate Mode</string>
+    <string name="slab_field_manual_rate">Manual Rate (₹)</string>
+    <string name="slab_field_manual_rate_hint">Enter rate manually</string>
+    <string name="slab_calc_title">Live Area &amp; Wage Calculation</string>
+    <string name="slab_calc_area_badge">1 slab = %1$s sq.ft</string>
+    <string name="slab_calc_empty_badge">Enter width &amp; height</string>
+    <string name="slab_calc_total_sqft_label">Total Sq.ft</string>
+    <string name="slab_error_width">Enter width &gt; 0</string>
+    <string name="slab_error_height">Enter height &gt; 0</string>
+    <string name="slab_error_slabs">At least 1 slab required</string>
+    <string name="slab_error_rate">Enter a valid manual rate &gt; 0</string>
+    <string name="slab_col_material">Material</string>
+    <string name="slab_col_dimensions">W × H (Unit)</string>
+    <string name="slab_col_slabs">Slabs</string>
+    <string name="slab_col_rate_mode">Rate (Mode)</string>
+    <string name="slab_action_export_csv">Export Slab CSV</string>
+    <string name="slab_export_dialog_title">Export Slab / Italian Sheet for Excel</string>
+    <string name="slab_share_csv_title">Share Slab CSV</string>
+    <string name="slab_empty_title">No slab entries yet</string>
+    <string name="slab_empty_subtitle">Enter slab size, pieces, and manual rate above, then tap Save Entry.</string>
+    <string name="slab_delete_dialog_message">Remove %1$s (%2$s, %3$s) from the Slab / Italian sheet?</string>
+    <string name="slab_snackbar_saved">Slab entry saved</string>
+    <string name="slab_snackbar_deleted">Slab entry deleted</string>
+</resources>

@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "SqftEntry": {
+      "title": "SqftEntry",
+      "description": "A sq.ft-wise daily loading and unloading wage entry synced under a team group code.",
+      "type": "object",
+      "properties": {
+        "teamCode": { "type": "string", "description": "Team/group code matching the parent path wildcard (3-40 alphanumeric, underscore, or hyphen)." },
+        "userId": { "type": "string", "description": "Firebase Auth UID of the creator (immutable)." },
+        "createdBy": { "type": "string", "description": "Creator display name or email shown in the shared sheet." },
+        "date": { "type": "string", "description": "Work date in YYYY-MM-DD format." },
+        "driverName": { "type": "string", "description": "Driver name (optional)." },
+        "sqftLoad": { "type": "number", "description": "Load area in sq.ft (> 0)." },
+        "loadingPlace": { "type": "string", "description": "Loading location (at least one of loadingPlace or unloadingPlace required)." },
+        "shopName": { "type": "string", "description": "Shop name for unload (optional)." },
+        "unloadingPlace": { "type": "string", "description": "Unloading location (at least one of loadingPlace or unloadingPlace required)." },
+        "ratePerSqft": { "type": "number", "description": "Computed rate per sq.ft (1 or 2 INR)." },
+        "totalAmount": { "type": "number", "description": "Total wage amount in INR." },
+        "numberOfPeople": { "type": "integer", "description": "Number of workers sharing the wage (1-999)." },
+        "perPersonWage": { "type": "number", "description": "Wage per person in INR." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on creation (immutable)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update." }
+      },
+      "required": [
+        "teamCode",
+        "userId",
+        "createdBy",
+        "date",
+        "driverName",
+        "sqftLoad",
+        "loadingPlace",
+        "shopName",
+        "unloadingPlace",
+        "ratePerSqft",
+        "totalAmount",
+        "numberOfPeople",
+        "perPersonWage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TonEntry": {
+      "title": "TonEntry",
+      "description": "A ton-wise daily loading and unloading wage entry synced under a team group code.",
+      "type": "object",
+      "properties": {
+        "teamCode": { "type": "string", "description": "Team/group code matching the parent path wildcard." },
+        "userId": { "type": "string", "description": "Firebase Auth UID of the creator (immutable)." },
+        "createdBy": { "type": "string", "description": "Creator display name or email shown in the shared sheet." },
+        "date": { "type": "string", "description": "Work date in YYYY-MM-DD format." },
+        "driverName": { "type": "string", "description": "Driver name (optional)." },
+        "weightTons": { "type": "number", "description": "Weight in metric tons (> 0)." },
+        "ratePerTon": { "type": "number", "description": "Manual rate per ton in INR (> 0)." },
+        "loadingPlace": { "type": "string", "description": "Loading location (optional)." },
+        "shopName": { "type": "string", "description": "Shop name for unload (optional)." },
+        "unloadingPlace": { "type": "string", "description": "Unloading location (optional)." },
+        "totalAmount": { "type": "number", "description": "Aggregate total wage amount in INR." },
+        "numberOfPeople": { "type": "integer", "description": "Number of workers sharing the wage (1-999)." },
+        "perPersonWage": { "type": "number", "description": "Wage per person in INR." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on creation (immutable)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update." }
+      },
+      "required": [
+        "teamCode",
+        "userId",
+        "createdBy",
+        "date",
+        "driverName",
+        "weightTons",
+        "ratePerTon",
+        "loadingPlace",
+        "shopName",
+        "unloadingPlace",
+        "totalAmount",
+        "numberOfPeople",
+        "perPersonWage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SlabEntry": {
+      "title": "SlabEntry",
+      "description": "A slab/Italian marble daily loading and unloading wage entry synced under a team group code.",
+      "type": "object",
+      "properties": {
+        "teamCode": { "type": "string", "description": "Team/group code matching the parent path wildcard." },
+        "userId": { "type": "string", "description": "Firebase Auth UID of the creator (immutable)." },
+        "createdBy": { "type": "string", "description": "Creator display name or email shown in the shared sheet." },
+        "date": { "type": "string", "description": "Work date in YYYY-MM-DD format." },
+        "driverName": { "type": "string", "description": "Driver name (optional)." },
+        "materialName": { "type": "string", "description": "Material or slab name (optional)." },
+        "dimensionUnit": { "type": "string", "enum": ["ft", "in"], "description": "Measurement unit for width and height." },
+        "width": { "type": "number", "description": "Slab width (> 0)." },
+        "height": { "type": "number", "description": "Slab height (> 0)." },
+        "slabCount": { "type": "integer", "description": "Number of slabs/pieces (1-9999)." },
+        "areaPerSlabSqft": { "type": "number", "description": "Calculated area per slab in sq.ft." },
+        "totalSqft": { "type": "number", "description": "Total area in sq.ft across all slabs." },
+        "rateMode": { "type": "string", "enum": ["SQFT", "SLAB"], "description": "Manual rate calculation mode." },
+        "manualRate": { "type": "number", "description": "Manual rate in INR (> 0)." },
+        "loadingPlace": { "type": "string", "description": "Loading location (optional)." },
+        "shopName": { "type": "string", "description": "Shop name for unload (optional)." },
+        "unloadingPlace": { "type": "string", "description": "Unloading location (optional)." },
+        "totalAmount": { "type": "number", "description": "Aggregate total wage amount in INR." },
+        "numberOfPeople": { "type": "integer", "description": "Number of workers sharing the wage (1-999)." },
+        "perPersonWage": { "type": "number", "description": "Wage per person in INR." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on creation (immutable)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update." }
+      },
+      "required": [
+        "teamCode",
+        "userId",
+        "createdBy",
+        "date",
+        "driverName",
+        "materialName",
+        "dimensionUnit",
+        "width",
+        "height",
+        "slabCount",
+        "areaPerSlabSqft",
+        "totalSqft",
+        "rateMode",
+        "manualRate",
+        "loadingPlace",
+        "shopName",
+        "unloadingPlace",
+        "totalAmount",
+        "numberOfPeople",
+        "perPersonWage",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/teams/{groupCode}/sqftEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/SqftEntry" },
+      "description": "Shared real-time Sq.ft-wise entries for a team/group code."
+    },
+    "/teams/{groupCode}/tonEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/TonEntry" },
+      "description": "Shared real-time Ton-wise entries for a team/group code."
+    },
+    "/teams/{groupCode}/slabEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/SlabEntry" },
+      "description": "Shared real-time Slab/Italian entries for a team/group code."
+    }
+  }
+}
