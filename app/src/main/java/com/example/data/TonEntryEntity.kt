@@ -8,6 +8,7 @@ data class TonEntryEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
     val date: String, // YYYY-MM-DD
     val driverName: String,
+    val vehicleNumber: String = "",
     val weightTons: Double,
     val ratePerTon: Double,
     val loadingPlace: String,

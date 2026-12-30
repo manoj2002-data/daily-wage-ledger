@@ -58,6 +58,7 @@ import com.example.ui.FilterMode
 import com.example.ui.FilterState
 import com.example.ui.TonLedgerSummary
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.vehicleLocationStringsFor
 import com.example.ui.theme.LedgerCellMono
 import com.example.ui.theme.LedgerNumberLarge
 import com.example.ui.theme.LedgerNumberMedium
@@ -66,6 +67,7 @@ import com.example.ui.theme.LedgerTheme
 private object TonTableColumns {
     val DATE = 122.dp
     val DRIVER = 148.dp
+    val VEHICLE = 140.dp
     val TONS = 92.dp
     val RATE_PER_TON = 116.dp
     val LOADING = 152.dp
@@ -276,6 +278,7 @@ fun TonLedgerTableSection(
 @Composable
 private fun TonHeaderRow() {
     val s = LocalAppStrings.current
+    val vl = vehicleLocationStringsFor(s.language)
     val onHeader = MaterialTheme.colorScheme.onSecondary
     val headerBg = MaterialTheme.colorScheme.secondary
     val headerStyle = MaterialTheme.typography.labelMedium.copy(color = onHeader, fontWeight = FontWeight.Bold)
@@ -284,6 +287,8 @@ private fun TonHeaderRow() {
         TonHeaderCell(s.colDate, TonTableColumns.DATE, headerStyle, TextAlign.Center)
         TonCellDivider(onHeader.copy(alpha = 0.28f))
         TonHeaderCell(s.colDriver, TonTableColumns.DRIVER, headerStyle, TextAlign.Start)
+        TonCellDivider(onHeader.copy(alpha = 0.28f))
+        TonHeaderCell(vl.vehicleNoColumn, TonTableColumns.VEHICLE, headerStyle, TextAlign.Center)
         TonCellDivider(onHeader.copy(alpha = 0.28f))
         TonHeaderCell(s.colTons, TonTableColumns.TONS, headerStyle, TextAlign.End)
         TonCellDivider(onHeader.copy(alpha = 0.28f))
@@ -325,6 +330,8 @@ private fun TonDataRow(
         TonDataCell(entry.date, TonTableColumns.DATE, monoStyle, TextAlign.Center)
         TonCellDivider(colors.gridLine)
         TonDataCell(entry.driverName.ifEmpty { "—" }, TonTableColumns.DRIVER, textStyle, TextAlign.Start)
+        TonCellDivider(colors.gridLine)
+        TonDataCell(entry.vehicleNumber.ifEmpty { "—" }, TonTableColumns.VEHICLE, monoStyle, TextAlign.Center)
         TonCellDivider(colors.gridLine)
         TonDataCell(TonWageCalculator.formatTons(entry.weightTons), TonTableColumns.TONS, monoStyle.copy(fontWeight = FontWeight.Bold), TextAlign.End)
         TonCellDivider(colors.gridLine)
@@ -377,6 +384,8 @@ private fun TonTotalsRow(summary: TonLedgerSummary) {
         TonDataCell(s.totalRowLabel, TonTableColumns.DATE, boldLabel, TextAlign.Center)
         TonCellDivider(colors.gridLine)
         TonDataCell(s.rowsBadge(summary.totalEntries), TonTableColumns.DRIVER, boldLabel, TextAlign.Start)
+        TonCellDivider(colors.gridLine)
+        TonDataCell("", TonTableColumns.VEHICLE, boldLabel, TextAlign.Center)
         TonCellDivider(colors.gridLine)
         TonDataCell(TonWageCalculator.formatTons(summary.totalTons), TonTableColumns.TONS, boldMono, TextAlign.End)
         TonCellDivider(colors.gridLine)

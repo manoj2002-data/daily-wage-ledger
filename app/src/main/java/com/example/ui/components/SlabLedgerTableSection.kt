@@ -58,6 +58,7 @@ import com.example.ui.FilterMode
 import com.example.ui.FilterState
 import com.example.ui.SlabLedgerSummary
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.vehicleLocationStringsFor
 import com.example.ui.theme.LedgerCellMono
 import com.example.ui.theme.LedgerNumberLarge
 import com.example.ui.theme.LedgerNumberMedium
@@ -66,6 +67,7 @@ import com.example.ui.theme.LedgerTheme
 private object SlabTableColumns {
     val DATE = 122.dp
     val DRIVER = 144.dp
+    val VEHICLE = 140.dp
     val MATERIAL = 152.dp
     val DIMENSIONS = 128.dp
     val SLABS = 74.dp
@@ -236,6 +238,7 @@ fun SlabLedgerTableSection(
 @Composable
 private fun SlabHeaderRow() {
     val s = LocalAppStrings.current
+    val vl = vehicleLocationStringsFor(s.language)
     val onHeader = MaterialTheme.colorScheme.onTertiary
     val headerBg = MaterialTheme.colorScheme.tertiary
     val headerStyle = MaterialTheme.typography.labelMedium.copy(color = onHeader, fontWeight = FontWeight.Bold)
@@ -244,6 +247,8 @@ private fun SlabHeaderRow() {
         SlabHeaderCell(s.colDate, SlabTableColumns.DATE, headerStyle, TextAlign.Center)
         SlabCellDivider(onHeader.copy(alpha = 0.28f))
         SlabHeaderCell(s.colDriver, SlabTableColumns.DRIVER, headerStyle, TextAlign.Start)
+        SlabCellDivider(onHeader.copy(alpha = 0.28f))
+        SlabHeaderCell(vl.vehicleNoColumn, SlabTableColumns.VEHICLE, headerStyle, TextAlign.Center)
         SlabCellDivider(onHeader.copy(alpha = 0.28f))
         SlabHeaderCell(s.colMaterial, SlabTableColumns.MATERIAL, headerStyle, TextAlign.Start)
         SlabCellDivider(onHeader.copy(alpha = 0.28f))
@@ -288,6 +293,8 @@ private fun SlabDataRow(
         SlabDataCell(entry.date, SlabTableColumns.DATE, monoStyle, TextAlign.Center)
         SlabCellDivider(colors.gridLine)
         SlabDataCell(entry.driverName.ifEmpty { "—" }, SlabTableColumns.DRIVER, textStyle, TextAlign.Start)
+        SlabCellDivider(colors.gridLine)
+        SlabDataCell(entry.vehicleNumber.ifEmpty { "—" }, SlabTableColumns.VEHICLE, monoStyle, TextAlign.Center)
         SlabCellDivider(colors.gridLine)
         SlabDataCell(entry.materialName.ifEmpty { "—" }, SlabTableColumns.MATERIAL, textStyle, TextAlign.Start)
         SlabCellDivider(colors.gridLine)
@@ -343,6 +350,8 @@ private fun SlabTotalsRow(summary: SlabLedgerSummary) {
         SlabDataCell(s.totalRowLabel, SlabTableColumns.DATE, boldLabel, TextAlign.Center)
         SlabCellDivider(colors.gridLine)
         SlabDataCell(s.rowsBadge(summary.totalEntries), SlabTableColumns.DRIVER, boldLabel, TextAlign.Start)
+        SlabCellDivider(colors.gridLine)
+        SlabDataCell("", SlabTableColumns.VEHICLE, boldLabel, TextAlign.Center)
         SlabCellDivider(colors.gridLine)
         SlabDataCell("", SlabTableColumns.MATERIAL, boldLabel, TextAlign.Start)
         SlabCellDivider(colors.gridLine)

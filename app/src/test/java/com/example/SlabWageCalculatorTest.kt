@@ -115,14 +115,15 @@ class SlabWageCalculatorTest {
         assertTrue(lines[2].contains("\"Raju, K\""))
 
         val headerCols = lines[0].split(",")
-        assertEquals(13, headerCols.size)
+        assertEquals(14, headerCols.size)
+        assertTrue(lines[0].contains("Driver Name,Vehicle No.,Material"))
 
         val totalCols = lines[3].split(",")
-        assertEquals(13, totalCols.size)
+        assertEquals(14, totalCols.size)
         assertEquals("TOTAL", totalCols[0])
         assertEquals("2 entries", totalCols[1])
-        assertEquals("5", totalCols[4])
-        assertEquals("176", totalCols[5])
-        assertEquals("1950", totalCols[10])
+        assertEquals("5", totalCols[5])
+        assertEquals("176", totalCols[6])
+        assertEquals("1950", totalCols[11])
     }
 }

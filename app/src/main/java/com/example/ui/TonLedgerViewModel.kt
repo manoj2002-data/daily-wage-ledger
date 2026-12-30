@@ -39,6 +39,7 @@ data class TonFormState(
     val editingCreatedAt: Long? = null,
     val date: String = DateUtils.todayIso(),
     val driverName: String = "",
+    val vehicleNumber: String = "",
     val weightInput: String = "",
     val rateInput: String = "",
     val loadingPlace: String = "",
@@ -192,6 +193,7 @@ class TonLedgerViewModel(
             editingCreatedAt = entry.createdAt,
             date = entry.date,
             driverName = entry.driverName,
+            vehicleNumber = entry.vehicleNumber,
             weightInput = TonWageCalculator.formatTons(entry.weightTons).replace(",", ""),
             rateInput = WageCalculator.formatPlainDecimal(entry.ratePerTon),
             loadingPlace = entry.loadingPlace,
@@ -217,6 +219,10 @@ class TonLedgerViewModel(
 
     fun onDriverNameChange(value: String) {
         _form.update { it.copy(driverName = value) }
+    }
+
+    fun onVehicleNumberChange(value: String) {
+        _form.update { it.copy(vehicleNumber = value.uppercase().take(40)) }
     }
 
     fun onWeightChange(value: String) {
@@ -311,6 +317,7 @@ class TonLedgerViewModel(
             id = editingId ?: 0L,
             date = state.date,
             driverName = state.driverName.trim(),
+            vehicleNumber = state.vehicleNumber.trim().uppercase().take(40),
             weightTons = weight,
             ratePerTon = rate,
             loadingPlace = state.loadingPlace.trim(),

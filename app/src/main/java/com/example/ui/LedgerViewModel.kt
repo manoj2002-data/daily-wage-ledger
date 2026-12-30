@@ -35,6 +35,7 @@ enum class FilterMode {
 
 data class FormSuggestions(
     val drivers: List<String> = emptyList(),
+    val vehicleNumbers: List<String> = emptyList(),
     val loadingPlaces: List<String> = emptyList(),
     val shopNames: List<String> = emptyList(),
     val unloadingPlaces: List<String> = emptyList(),
@@ -52,6 +53,7 @@ data class WorkFormState(
     val editingCreatedAt: Long? = null,
     val date: String = DateUtils.todayIso(),
     val driverName: String = "",
+    val vehicleNumber: String = "",
     val sqftInput: String = "",
     val loadingPlace: String = "",
     val shopName: String = "",
@@ -223,6 +225,7 @@ class LedgerViewModel(
             editingCreatedAt = entry.createdAt,
             date = entry.date,
             driverName = entry.driverName,
+            vehicleNumber = entry.vehicleNumber,
             sqftInput = WageCalculator.formatPlainDecimal(entry.sqftLoad),
             loadingPlace = entry.loadingPlace,
             shopName = entry.shopName,
@@ -247,6 +250,10 @@ class LedgerViewModel(
 
     fun onDriverNameChange(value: String) {
         _form.update { it.copy(driverName = value) }
+    }
+
+    fun onVehicleNumberChange(value: String) {
+        _form.update { it.copy(vehicleNumber = value.uppercase().take(40)) }
     }
 
     fun onSqftChange(value: String) {
@@ -338,6 +345,7 @@ class LedgerViewModel(
             id = editingId ?: 0L,
             date = state.date,
             driverName = state.driverName.trim(),
+            vehicleNumber = state.vehicleNumber.trim().uppercase().take(40),
             sqftLoad = sqft,
             loadingPlace = state.loadingPlace.trim(),
             shopName = state.shopName.trim(),

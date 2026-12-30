@@ -18,7 +18,7 @@ object TonCsvExporter {
         val sb = StringBuilder()
         sb.append('\uFEFF')
         sb.append(
-            "Date (YYYY-MM-DD),Driver Name,Tons,Rate/Ton (INR),Loading Place,Shop Name,Unloading Place,Total (INR),No. of People,Per Person (INR)\r\n"
+            "Date (YYYY-MM-DD),Driver Name,Vehicle No.,Tons,Rate/Ton (INR),Loading Place,Shop Name,Unloading Place,Total (INR),No. of People,Per Person (INR)\r\n"
         )
 
         var totalTons = 0.0
@@ -30,6 +30,7 @@ object TonCsvExporter {
 
             sb.append(escapeCsv(entry.date)).append(',')
             sb.append(escapeCsv(entry.driverName)).append(',')
+            sb.append(escapeCsv(entry.vehicleNumber)).append(',')
             sb.append(formatCsvNumber(entry.weightTons, maxDecimals = 3)).append(',')
             sb.append(formatCsvNumber(entry.ratePerTon, maxDecimals = 2)).append(',')
             sb.append(escapeCsv(entry.loadingPlace)).append(',')
@@ -43,6 +44,7 @@ object TonCsvExporter {
         if (entries.isNotEmpty()) {
             sb.append("TOTAL,")
             sb.append("${entries.size} entries,")
+            sb.append(',')
             sb.append(formatCsvNumber(totalTons, maxDecimals = 3)).append(',')
             sb.append(",,,,")
             sb.append(formatCsvNumber(totalAmount, maxDecimals = 2)).append(',')

@@ -63,6 +63,7 @@ import com.example.domain.WageCalculator
 import com.example.ui.FormSuggestions
 import com.example.ui.SlabFormState
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.vehicleLocationStringsFor
 import com.example.ui.theme.LedgerNumberLarge
 import com.example.ui.theme.LedgerNumberMedium
 import com.example.ui.theme.LedgerTheme
@@ -74,6 +75,7 @@ fun SlabEntryFormCard(
     onToggleExpanded: () -> Unit,
     onOpenDatePicker: () -> Unit,
     onDriverNameChange: (String) -> Unit,
+    onVehicleNumberChange: (String) -> Unit,
     onMaterialNameChange: (String) -> Unit,
     onUnitChange: (DimensionUnit) -> Unit,
     onWidthChange: (String) -> Unit,
@@ -95,6 +97,7 @@ fun SlabEntryFormCard(
     modifier: Modifier = Modifier,
 ) {
     val s = LocalAppStrings.current
+    val vl = vehicleLocationStringsFor(s.language)
     val accent = MaterialTheme.colorScheme.tertiary
     val onAccent = MaterialTheme.colorScheme.onTertiary
 
@@ -256,6 +259,21 @@ fun SlabEntryFormCard(
                         ),
                         colors = slabFieldColors(accent),
                         modifier = Modifier.testTag("slab_form_driver_input"),
+                    )
+
+                    AutoCompleteTextField(
+                        value = form.vehicleNumber,
+                        onValueChange = onVehicleNumberChange,
+                        suggestions = suggestions.vehicleNumbers,
+                        label = { Text(vl.vehicleNoLabel, style = MaterialTheme.typography.bodyLarge) },
+                        placeholder = { Text(vl.vehicleNoPlaceholder) },
+                        leadingIcon = { Icon(Icons.Default.LocalShipping, contentDescription = null) },
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Characters,
+                            imeAction = ImeAction.Next,
+                        ),
+                        colors = slabFieldColors(accent),
+                        modifier = Modifier.testTag("slab_form_vehicle_input"),
                     )
 
                     AutoCompleteTextField(
@@ -460,7 +478,7 @@ fun SlabEntryFormCard(
                             .testTag("slab_form_rate_input"),
                     )
 
-                    AutoCompleteTextField(
+                    LocationPlaceField(
                         value = form.loadingPlace,
                         onValueChange = onLoadingPlaceChange,
                         suggestions = suggestions.loadingPlaces,
@@ -471,7 +489,9 @@ fun SlabEntryFormCard(
                             imeAction = ImeAction.Next,
                         ),
                         colors = slabFieldColors(accent),
-                        modifier = Modifier.testTag("slab_form_loading_input"),
+                        accentColor = accent,
+                        inputTestTag = "slab_form_loading_input",
+                        fetchButtonTestTag = "slab_form_loading_fetch_location",
                     )
 
                     AutoCompleteTextField(
@@ -489,7 +509,7 @@ fun SlabEntryFormCard(
                         modifier = Modifier.testTag("slab_form_shop_input"),
                     )
 
-                    AutoCompleteTextField(
+                    LocationPlaceField(
                         value = form.unloadingPlace,
                         onValueChange = onUnloadingPlaceChange,
                         suggestions = suggestions.unloadingPlaces,
@@ -500,7 +520,9 @@ fun SlabEntryFormCard(
                             imeAction = ImeAction.Next,
                         ),
                         colors = slabFieldColors(accent),
-                        modifier = Modifier.testTag("slab_form_unloading_input"),
+                        accentColor = accent,
+                        inputTestTag = "slab_form_unloading_input",
+                        fetchButtonTestTag = "slab_form_unloading_fetch_location",
                     )
 
                     StepperInputField(

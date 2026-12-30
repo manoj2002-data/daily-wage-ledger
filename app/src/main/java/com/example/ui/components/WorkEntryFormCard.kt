@@ -60,6 +60,7 @@ import com.example.domain.WageCalculator
 import com.example.ui.FormSuggestions
 import com.example.ui.WorkFormState
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.vehicleLocationStringsFor
 import com.example.ui.theme.LedgerNumberLarge
 import com.example.ui.theme.LedgerNumberMedium
 import com.example.ui.theme.LedgerTheme
@@ -71,6 +72,7 @@ fun WorkEntryFormCard(
     onToggleExpanded: () -> Unit,
     onOpenDatePicker: () -> Unit,
     onDriverNameChange: (String) -> Unit,
+    onVehicleNumberChange: (String) -> Unit,
     onSqftChange: (String) -> Unit,
     onLoadingPlaceChange: (String) -> Unit,
     onShopNameChange: (String) -> Unit,
@@ -84,6 +86,7 @@ fun WorkEntryFormCard(
     modifier: Modifier = Modifier,
 ) {
     val s = LocalAppStrings.current
+    val vl = vehicleLocationStringsFor(s.language)
     val headerBg = if (form.isEditing) {
         MaterialTheme.colorScheme.tertiary
     } else {
@@ -256,6 +259,22 @@ fun WorkEntryFormCard(
                         modifier = Modifier.testTag("form_driver_input"),
                     )
 
+                    // Vehicle Number with Auto-Complete (auto-uppercase)
+                    AutoCompleteTextField(
+                        value = form.vehicleNumber,
+                        onValueChange = onVehicleNumberChange,
+                        suggestions = suggestions.vehicleNumbers,
+                        label = { Text(vl.vehicleNoLabel, style = MaterialTheme.typography.bodyLarge) },
+                        placeholder = { Text(vl.vehicleNoPlaceholder) },
+                        leadingIcon = { Icon(Icons.Default.LocalShipping, contentDescription = null) },
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Characters,
+                            imeAction = ImeAction.Next,
+                        ),
+                        colors = ledgerFieldColors(),
+                        modifier = Modifier.testTag("form_vehicle_input"),
+                    )
+
                     // Sq.ft Load
                     OutlinedTextField(
                         value = form.sqftInput,
@@ -289,8 +308,8 @@ fun WorkEntryFormCard(
                             .testTag("form_sqft_input"),
                     )
 
-                    // Loading Place with Auto-Complete
-                    AutoCompleteTextField(
+                    // Loading Place with Auto-Complete & Fetch Location GPS Button
+                    LocationPlaceField(
                         value = form.loadingPlace,
                         onValueChange = onLoadingPlaceChange,
                         suggestions = suggestions.loadingPlaces,
@@ -303,7 +322,9 @@ fun WorkEntryFormCard(
                             imeAction = ImeAction.Next,
                         ),
                         colors = ledgerFieldColors(),
-                        modifier = Modifier.testTag("form_loading_input"),
+                        accentColor = MaterialTheme.colorScheme.primary,
+                        inputTestTag = "form_loading_input",
+                        fetchButtonTestTag = "form_loading_fetch_location",
                     )
 
                     // Shop Name with Auto-Complete
@@ -322,8 +343,8 @@ fun WorkEntryFormCard(
                         modifier = Modifier.testTag("form_shop_input"),
                     )
 
-                    // Unloading Place with Auto-Complete
-                    AutoCompleteTextField(
+                    // Unloading Place with Auto-Complete & Fetch Location GPS Button
+                    LocationPlaceField(
                         value = form.unloadingPlace,
                         onValueChange = onUnloadingPlaceChange,
                         suggestions = suggestions.unloadingPlaces,
@@ -341,7 +362,9 @@ fun WorkEntryFormCard(
                             imeAction = ImeAction.Next,
                         ),
                         colors = ledgerFieldColors(),
-                        modifier = Modifier.testTag("form_unloading_input"),
+                        accentColor = MaterialTheme.colorScheme.primary,
+                        inputTestTag = "form_unloading_input",
+                        fetchButtonTestTag = "form_unloading_fetch_location",
                     )
 
                     // Number of People Stepper

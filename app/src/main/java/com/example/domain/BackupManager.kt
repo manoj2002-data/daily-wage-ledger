@@ -35,6 +35,7 @@ object BackupManager {
                 JSONObject().apply {
                     put("date", e.date)
                     put("driverName", e.driverName)
+                    put("vehicleNumber", e.vehicleNumber)
                     put("sqftLoad", e.sqftLoad)
                     put("loadingPlace", e.loadingPlace)
                     put("shopName", e.shopName)
@@ -55,6 +56,7 @@ object BackupManager {
                 JSONObject().apply {
                     put("date", e.date)
                     put("driverName", e.driverName)
+                    put("vehicleNumber", e.vehicleNumber)
                     put("weightTons", e.weightTons)
                     put("ratePerTon", e.ratePerTon)
                     put("loadingPlace", e.loadingPlace)
@@ -75,6 +77,7 @@ object BackupManager {
                 JSONObject().apply {
                     put("date", e.date)
                     put("driverName", e.driverName)
+                    put("vehicleNumber", e.vehicleNumber)
                     put("materialName", e.materialName)
                     put("dimensionUnit", e.dimensionUnit)
                     put("width", e.width)
@@ -116,6 +119,7 @@ object BackupManager {
                         id = 0L, // Insert as new row so existing records are never overwritten
                         date = o.optString("date", DateUtils.todayIso()),
                         driverName = o.optString("driverName", ""),
+                        vehicleNumber = o.optString("vehicleNumber", "").trim().uppercase().take(40),
                         sqftLoad = sqft,
                         loadingPlace = loading,
                         shopName = o.optString("shopName", ""),
@@ -143,6 +147,7 @@ object BackupManager {
                         id = 0L,
                         date = o.optString("date", DateUtils.todayIso()),
                         driverName = o.optString("driverName", ""),
+                        vehicleNumber = o.optString("vehicleNumber", "").trim().uppercase().take(40),
                         weightTons = tons,
                         ratePerTon = rate,
                         loadingPlace = o.optString("loadingPlace", ""),
@@ -182,6 +187,7 @@ object BackupManager {
                         id = 0L,
                         date = o.optString("date", DateUtils.todayIso()),
                         driverName = o.optString("driverName", ""),
+                        vehicleNumber = o.optString("vehicleNumber", "").trim().uppercase().take(40),
                         materialName = o.optString("materialName", ""),
                         dimensionUnit = unitCode,
                         width = width,

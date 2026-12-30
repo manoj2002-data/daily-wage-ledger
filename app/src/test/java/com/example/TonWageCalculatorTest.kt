@@ -81,15 +81,17 @@ class TonWageCalculatorTest {
         assertTrue(csv.startsWith("\uFEFF"))
         val lines = csv.removePrefix("\uFEFF").trim().split("\r\n")
         assertEquals(4, lines.size)
-        assertTrue(lines[0].contains("Tons,Rate/Ton (INR)"))
+        assertTrue(lines[0].contains("Driver Name,Vehicle No.,Tons,Rate/Ton (INR)"))
         assertTrue(lines[2].contains("\"Mahesh, Sr\""))
         assertTrue(lines[2].contains("'=Yard"))
 
+        val headerCols = lines[0].split(",")
+        assertEquals(11, headerCols.size)
         val totalCols = lines[3].split(",")
-        assertEquals(10, totalCols.size)
+        assertEquals(11, totalCols.size)
         assertEquals("TOTAL", totalCols[0])
         assertEquals("2 entries", totalCols[1])
-        assertEquals("4.25", totalCols[2])
-        assertEquals("1625", totalCols[7])
+        assertEquals("4.25", totalCols[3])
+        assertEquals("1625", totalCols[8])
     }
 }

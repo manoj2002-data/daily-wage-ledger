@@ -46,12 +46,14 @@ import com.example.data.WorkEntryEntity
 import com.example.domain.WageCalculator
 import com.example.ui.LedgerSummary
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.vehicleLocationStringsFor
 import com.example.ui.theme.LedgerCellMono
 import com.example.ui.theme.LedgerTheme
 
 private object TableColumns {
     val DATE = 122.dp
     val DRIVER = 148.dp
+    val VEHICLE = 140.dp
     val SQFT = 96.dp
     val LOADING = 152.dp
     val SHOP = 152.dp
@@ -145,6 +147,7 @@ fun LedgerTableSection(
 @Composable
 private fun LedgerHeaderRow() {
     val s = LocalAppStrings.current
+    val vl = vehicleLocationStringsFor(s.language)
     val colors = LedgerTheme.colors
     val headerStyle = MaterialTheme.typography.labelMedium.copy(
         color = colors.onHeader,
@@ -160,6 +163,8 @@ private fun LedgerHeaderRow() {
         HeaderCell(s.colDate, TableColumns.DATE, headerStyle, TextAlign.Center)
         CellDivider(colors.onHeader.copy(alpha = 0.28f))
         HeaderCell(s.colDriver, TableColumns.DRIVER, headerStyle, TextAlign.Start)
+        CellDivider(colors.onHeader.copy(alpha = 0.28f))
+        HeaderCell(vl.vehicleNoColumn, TableColumns.VEHICLE, headerStyle, TextAlign.Center)
         CellDivider(colors.onHeader.copy(alpha = 0.28f))
         HeaderCell(s.colSqft, TableColumns.SQFT, headerStyle, TextAlign.End)
         CellDivider(colors.onHeader.copy(alpha = 0.28f))
@@ -208,6 +213,8 @@ private fun LedgerDataRow(
         DataCell(entry.date, TableColumns.DATE, monoStyle, TextAlign.Center)
         CellDivider(colors.gridLine)
         DataCell(entry.driverName.ifEmpty { "—" }, TableColumns.DRIVER, textStyle, TextAlign.Start)
+        CellDivider(colors.gridLine)
+        DataCell(entry.vehicleNumber.ifEmpty { "—" }, TableColumns.VEHICLE, monoStyle, TextAlign.Center)
         CellDivider(colors.gridLine)
         DataCell(WageCalculator.formatIndianNumber(entry.sqftLoad), TableColumns.SQFT, monoStyle, TextAlign.End)
         CellDivider(colors.gridLine)
@@ -324,6 +331,8 @@ private fun LedgerTotalsRow(summary: LedgerSummary) {
         DataCell(s.totalRowLabel, TableColumns.DATE, boldLabel, TextAlign.Center)
         CellDivider(colors.gridLine)
         DataCell(s.rowsBadge(summary.totalEntries), TableColumns.DRIVER, boldLabel, TextAlign.Start)
+        CellDivider(colors.gridLine)
+        DataCell("", TableColumns.VEHICLE, boldLabel, TextAlign.Center)
         CellDivider(colors.gridLine)
         DataCell(WageCalculator.formatIndianNumber(summary.totalSqft), TableColumns.SQFT, boldMono, TextAlign.End)
         CellDivider(colors.gridLine)

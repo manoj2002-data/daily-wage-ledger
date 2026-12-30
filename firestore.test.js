@@ -227,3 +227,27 @@ test("Ton and Slab entries enforce full schema validation and allow valid update
     slabRef.update({ slabCount: 4, totalSqft: 96, totalAmount: 1440, perPersonWage: 480, updatedAt: new Date(Date.now() - 500) })
   );
 });
+
+test("Optional vehicleNumber works on create/update across all 3 collections and validates max length", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const base = aliceDb.collection("teams").doc(TEAM_CODE);
+
+  // Create with valid vehicleNumber
+  await assertSucceeds(base.collection("sqftEntries").doc("sq_veh").set(validSqftPayload(ALICE_UID, { vehicleNumber: "MH 12 AB 1234" })));
+  await assertSucceeds(base.collection("tonEntries").doc("ton_veh").set(validTonPayload(ALICE_UID, { vehicleNumber: "KA 01 XY 9876" })));
+  await assertSucceeds(base.collection("slabEntries").doc("slab_veh").set(validSlabPayload(ALICE_UID, { vehicleNumber: "GJ 05 PQ 4321" })));
+
+  // Legacy doc without vehicleNumber can be created and later updated with vehicleNumber
+  const legacyRef = base.collection("sqftEntries").doc("sq_legacy");
+  await assertSucceeds(legacyRef.set(validSqftPayload(ALICE_UID)));
+  await assertSucceeds(legacyRef.update({ vehicleNumber: "MH 14 CD 5678", updatedAt: new Date(Date.now() - 500) }));
+
+  // Overlong (>40 chars) or non-string vehicleNumber rejected
+  await assertFails(
+    base.collection("sqftEntries").doc("sq_bad_veh").set(validSqftPayload(ALICE_UID, { vehicleNumber: "X".repeat(41) }))
+  );
+  await assertFails(
+    base.collection("tonEntries").doc("ton_bad_veh").set(validTonPayload(ALICE_UID, { vehicleNumber: 12345 }))
+  );
+});
+

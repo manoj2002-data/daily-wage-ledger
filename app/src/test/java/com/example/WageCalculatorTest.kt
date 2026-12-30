@@ -81,6 +81,7 @@ class WageCalculatorTest {
                 id = 1L,
                 date = "2026-12-30",
                 driverName = "Ramesh, Jr",
+                vehicleNumber = "MH 12 AB 1234",
                 sqftLoad = 500.0,
                 loadingPlace = "Warehouse A",
                 shopName = "=SUM(A1)",
@@ -95,13 +96,17 @@ class WageCalculatorTest {
         assertTrue(csv.startsWith("\uFEFF"))
         val lines = csv.removePrefix("\uFEFF").trim().split("\r\n")
         assertEquals(3, lines.size)
+        assertTrue(lines[0].contains("Driver Name,Vehicle No.,Sq.ft"))
         assertTrue(lines[1].contains("\"Ramesh, Jr\""))
+        assertTrue(lines[1].contains("MH 12 AB 1234"))
         assertTrue(lines[1].contains("'=SUM(A1)"))
+        val headerCols = lines[0].split(",")
+        assertEquals(11, headerCols.size)
         val totalCols = lines[2].split(",")
-        assertEquals(10, totalCols.size)
+        assertEquals(11, totalCols.size)
         assertEquals("TOTAL", totalCols[0])
         assertEquals("1 entries", totalCols[1])
-        assertEquals("500", totalCols[2])
-        assertEquals("1000", totalCols[7])
+        assertEquals("500", totalCols[3])
+        assertEquals("1000", totalCols[8])
     }
 }

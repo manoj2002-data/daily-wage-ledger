@@ -8,6 +8,7 @@ data class SlabEntryEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
     val date: String, // YYYY-MM-DD
     val driverName: String,
+    val vehicleNumber: String = "",
     val materialName: String,
     val dimensionUnit: String, // "ft" or "in"
     val width: Double,

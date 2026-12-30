@@ -43,6 +43,7 @@ data class SlabFormState(
     val editingCreatedAt: Long? = null,
     val date: String = DateUtils.todayIso(),
     val driverName: String = "",
+    val vehicleNumber: String = "",
     val materialName: String = "",
     val unit: DimensionUnit = DimensionUnit.FEET,
     val widthInput: String = "",
@@ -213,6 +214,7 @@ class SlabLedgerViewModel(
             editingCreatedAt = entry.createdAt,
             date = entry.date,
             driverName = entry.driverName,
+            vehicleNumber = entry.vehicleNumber,
             materialName = entry.materialName,
             unit = DimensionUnit.fromCode(entry.dimensionUnit),
             widthInput = WageCalculator.formatPlainDecimal(entry.width),
@@ -245,6 +247,10 @@ class SlabLedgerViewModel(
 
     fun onDriverNameChange(value: String) {
         _form.update { it.copy(driverName = value) }
+    }
+
+    fun onVehicleNumberChange(value: String) {
+        _form.update { it.copy(vehicleNumber = value.uppercase().take(40)) }
     }
 
     fun onMaterialNameChange(value: String) {
@@ -400,6 +406,7 @@ class SlabLedgerViewModel(
             id = editingId ?: 0L,
             date = state.date,
             driverName = state.driverName.trim(),
+            vehicleNumber = state.vehicleNumber.trim().uppercase().take(40),
             materialName = state.materialName.trim(),
             dimensionUnit = state.unit.code,
             width = width,

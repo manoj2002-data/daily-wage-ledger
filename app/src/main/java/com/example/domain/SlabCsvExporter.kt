@@ -12,13 +12,13 @@ object SlabCsvExporter {
 
     /**
      * Generates a UTF-8 BOM-prefixed CSV for Slab / Italian entries with formula-injection protection.
-     * Exact 13 columns matching the Slab / Italian table (excluding Delete).
+     * Exact 14 columns matching the Slab / Italian table (excluding actions).
      */
     fun buildCsvContent(entries: List<SlabEntryEntity>): String {
         val sb = StringBuilder()
         sb.append('\uFEFF')
         sb.append(
-            "Date (YYYY-MM-DD),Driver Name,Material,W x H (Unit),Slabs,Total Sq.ft,Rate (Mode),Loading Place,Shop Name,Unloading Place,Total (INR),No. of People,Per Person (INR)\r\n"
+            "Date (YYYY-MM-DD),Driver Name,Vehicle No.,Material,W x H (Unit),Slabs,Total Sq.ft,Rate (Mode),Loading Place,Shop Name,Unloading Place,Total (INR),No. of People,Per Person (INR)\r\n"
         )
 
         var totalSlabs = 0
@@ -36,6 +36,7 @@ object SlabCsvExporter {
 
             sb.append(escapeCsv(entry.date)).append(',')
             sb.append(escapeCsv(entry.driverName)).append(',')
+            sb.append(escapeCsv(entry.vehicleNumber)).append(',')
             sb.append(escapeCsv(entry.materialName)).append(',')
             sb.append(escapeCsv(dimLabel)).append(',')
             sb.append(entry.slabCount).append(',')
@@ -50,15 +51,15 @@ object SlabCsvExporter {
         }
 
         if (entries.isNotEmpty()) {
-            // 13 columns: [0]=TOTAL, [1]=entries, [2]=mat, [3]=dim, [4]=slabs, [5]=sqft, [6..9]=empty, [10]=total, [11..12]=empty
+            // 14 columns: [0]=TOTAL, [1]=entries, [2]=vehicle, [3]=mat, [4]=dim, [5]=slabs, [6]=sqft, [7..10]=empty, [11]=total, [12..13]=empty
             sb.append("TOTAL,")
             sb.append("${entries.size} entries,")
-            sb.append(",,") // col 2, col 3 empty
-            sb.append(totalSlabs).append(',') // col 4
-            sb.append(formatCsvNumber(totalSqft)).append(',') // col 5
-            sb.append(",,,,") // col 6, 7, 8, 9 empty
-            sb.append(formatCsvNumber(totalAmount)).append(',') // col 10
-            sb.append(",\r\n") // col 11, col 12 empty
+            sb.append(",,,") // col 2, 3, 4 empty
+            sb.append(totalSlabs).append(',') // col 5
+            sb.append(formatCsvNumber(totalSqft)).append(',') // col 6
+            sb.append(",,,,") // col 7, 8, 9, 10 empty
+            sb.append(formatCsvNumber(totalAmount)).append(',') // col 11
+            sb.append(",\r\n") // col 12, col 13 empty
         }
 
         return sb.toString()

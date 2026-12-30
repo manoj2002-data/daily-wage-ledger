@@ -18,7 +18,7 @@ object CsvExporter {
         val sb = StringBuilder()
         sb.append('\uFEFF')
         sb.append(
-            "Date (YYYY-MM-DD),Driver Name,Sq.ft,Loading Place,Shop Name,Unloading Place,Rate (INR/sq.ft),Total (INR),No. of People,Per Person (INR)\r\n"
+            "Date (YYYY-MM-DD),Driver Name,Vehicle No.,Sq.ft,Loading Place,Shop Name,Unloading Place,Rate (INR/sq.ft),Total (INR),No. of People,Per Person (INR)\r\n"
         )
 
         var totalSqft = 0.0
@@ -30,6 +30,7 @@ object CsvExporter {
 
             sb.append(escapeCsv(entry.date)).append(',')
             sb.append(escapeCsv(entry.driverName)).append(',')
+            sb.append(escapeCsv(entry.vehicleNumber)).append(',')
             sb.append(formatCsvNumber(entry.sqftLoad)).append(',')
             sb.append(escapeCsv(entry.loadingPlace)).append(',')
             sb.append(escapeCsv(entry.shopName)).append(',')
@@ -43,9 +44,9 @@ object CsvExporter {
         if (entries.isNotEmpty()) {
             sb.append("TOTAL,")
             sb.append("${entries.size} entries,")
-            sb.append(formatCsvNumber(totalSqft)).append(',')
-            sb.append(",,,")
             sb.append(',')
+            sb.append(formatCsvNumber(totalSqft)).append(',')
+            sb.append(",,,,")
             sb.append(formatCsvNumber(totalAmount)).append(',')
             sb.append(",\r\n")
         }

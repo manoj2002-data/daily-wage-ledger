@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Groups
@@ -81,12 +82,14 @@ import com.example.ui.i18n.AppLanguage
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.lockStringsFor
 import com.example.ui.i18n.stringsFor
+import com.example.ui.i18n.summaryStringsFor
 import com.example.ui.theme.LedgerTheme
 
 enum class LedgerSheetTab {
     SQFT_WISE,
     TON_WISE,
     SLAB_ITALIAN,
+    MONTHLY_SUMMARY,
 }
 
 @Composable
@@ -116,6 +119,7 @@ fun MainLedgerShell(
     var pendingBiometricSetup by remember { mutableStateOf(false) }
 
     val appStrings = remember(currentLanguage) { stringsFor(currentLanguage) }
+    val summaryStrings = remember(currentLanguage) { summaryStringsFor(currentLanguage) }
     val lockStrings = remember(currentLanguage) { lockStringsFor(currentLanguage) }
     val biometricAvailability = remember(showBackupDialog, context) {
         BiometricHelper.checkAvailability(context)
@@ -146,6 +150,11 @@ fun MainLedgerShell(
                 sqftState.allEntries.map { it.driverName },
                 tonState.allEntries.map { it.driverName },
                 slabState.allEntries.map { it.driverName },
+            ),
+            vehicleNumbers = distinctClean(
+                sqftState.allEntries.map { it.vehicleNumber.uppercase() },
+                tonState.allEntries.map { it.vehicleNumber.uppercase() },
+                slabState.allEntries.map { it.vehicleNumber.uppercase() },
             ),
             loadingPlaces = distinctClean(
                 sqftState.allEntries.map { it.loadingPlace },
@@ -532,6 +541,17 @@ fun MainLedgerShell(
                             .weight(1f)
                             .testTag("tab_slab_italian"),
                     )
+                    LedgerTabButton(
+                        label = summaryStrings.tabLabel,
+                        icon = Icons.Default.Assessment,
+                        selected = activeTab == LedgerSheetTab.MONTHLY_SUMMARY,
+                        activeColor = MaterialTheme.colorScheme.primary,
+                        onActiveColor = MaterialTheme.colorScheme.onPrimary,
+                        onClick = { activeTab = LedgerSheetTab.MONTHLY_SUMMARY },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("tab_monthly_summary"),
+                    )
                 }
             }
 
@@ -548,6 +568,11 @@ fun MainLedgerShell(
                     LedgerSheetTab.SLAB_ITALIAN -> SlabLedgerScreen(
                         viewModel = slabViewModel,
                         suggestions = suggestions,
+                    )
+                    LedgerSheetTab.MONTHLY_SUMMARY -> MonthlySummaryScreen(
+                        sqftEntries = sqftState.allEntries,
+                        tonEntries = tonState.allEntries,
+                        slabEntries = slabState.allEntries,
                     )
                 }
             }
@@ -721,7 +746,7 @@ private fun LedgerTabButton(
             .clip(RoundedCornerShape(10.dp))
             .background(backgroundColor)
             .clickable(onClick = onClick)
-            .padding(horizontal = 6.dp, vertical = 8.dp),
+            .padding(horizontal = 4.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -732,12 +757,12 @@ private fun LedgerTabButton(
                 imageVector = icon,
                 contentDescription = null,
                 tint = contentColor,
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier.size(20.dp),
             )
             Spacer(modifier = Modifier.height(3.dp))
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
                 color = contentColor,
                 textAlign = TextAlign.Center,

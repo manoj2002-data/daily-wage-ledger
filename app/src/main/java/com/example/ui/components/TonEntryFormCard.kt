@@ -62,6 +62,7 @@ import com.example.domain.WageCalculator
 import com.example.ui.FormSuggestions
 import com.example.ui.TonFormState
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.vehicleLocationStringsFor
 import com.example.ui.theme.LedgerNumberLarge
 import com.example.ui.theme.LedgerNumberMedium
 import com.example.ui.theme.LedgerTheme
@@ -73,6 +74,7 @@ fun TonEntryFormCard(
     onToggleExpanded: () -> Unit,
     onOpenDatePicker: () -> Unit,
     onDriverNameChange: (String) -> Unit,
+    onVehicleNumberChange: (String) -> Unit,
     onWeightChange: (String) -> Unit,
     onRateChange: (String) -> Unit,
     onLoadingPlaceChange: (String) -> Unit,
@@ -87,6 +89,7 @@ fun TonEntryFormCard(
     modifier: Modifier = Modifier,
 ) {
     val s = LocalAppStrings.current
+    val vl = vehicleLocationStringsFor(s.language)
     val accentColor = if (form.isEditing) {
         MaterialTheme.colorScheme.tertiary
     } else {
@@ -258,6 +261,21 @@ fun TonEntryFormCard(
                         modifier = Modifier.testTag("ton_form_driver_input"),
                     )
 
+                    AutoCompleteTextField(
+                        value = form.vehicleNumber,
+                        onValueChange = onVehicleNumberChange,
+                        suggestions = suggestions.vehicleNumbers,
+                        label = { Text(vl.vehicleNoLabel, style = MaterialTheme.typography.bodyLarge) },
+                        placeholder = { Text(vl.vehicleNoPlaceholder) },
+                        leadingIcon = { Icon(Icons.Default.LocalShipping, contentDescription = null) },
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Characters,
+                            imeAction = ImeAction.Next,
+                        ),
+                        colors = tonFieldColors(accentColor),
+                        modifier = Modifier.testTag("ton_form_vehicle_input"),
+                    )
+
                     OutlinedTextField(
                         value = form.weightInput,
                         onValueChange = onWeightChange,
@@ -322,7 +340,7 @@ fun TonEntryFormCard(
                             .testTag("ton_form_rate_input"),
                     )
 
-                    AutoCompleteTextField(
+                    LocationPlaceField(
                         value = form.loadingPlace,
                         onValueChange = onLoadingPlaceChange,
                         suggestions = suggestions.loadingPlaces,
@@ -333,7 +351,9 @@ fun TonEntryFormCard(
                             imeAction = ImeAction.Next,
                         ),
                         colors = tonFieldColors(accentColor),
-                        modifier = Modifier.testTag("ton_form_loading_input"),
+                        accentColor = accentColor,
+                        inputTestTag = "ton_form_loading_input",
+                        fetchButtonTestTag = "ton_form_loading_fetch_location",
                     )
 
                     AutoCompleteTextField(
@@ -351,7 +371,7 @@ fun TonEntryFormCard(
                         modifier = Modifier.testTag("ton_form_shop_input"),
                     )
 
-                    AutoCompleteTextField(
+                    LocationPlaceField(
                         value = form.unloadingPlace,
                         onValueChange = onUnloadingPlaceChange,
                         suggestions = suggestions.unloadingPlaces,
@@ -362,7 +382,9 @@ fun TonEntryFormCard(
                             imeAction = ImeAction.Next,
                         ),
                         colors = tonFieldColors(accentColor),
-                        modifier = Modifier.testTag("ton_form_unloading_input"),
+                        accentColor = accentColor,
+                        inputTestTag = "ton_form_unloading_input",
+                        fetchButtonTestTag = "ton_form_unloading_fetch_location",
                     )
 
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

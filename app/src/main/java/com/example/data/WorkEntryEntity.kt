@@ -8,6 +8,7 @@ data class WorkEntryEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
     val date: String, // YYYY-MM-DD
     val driverName: String,
+    val vehicleNumber: String = "",
     val sqftLoad: Double,
     val loadingPlace: String,
     val shopName: String,
